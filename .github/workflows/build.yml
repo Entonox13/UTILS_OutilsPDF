@@ -1,0 +1,49 @@
+name: build-windows-exe
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup micromamba
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: environment.yml
+          cache-environment: true
+          cache-downloads: true
+          init-shell: bash
+
+      - name: Build single-file exe
+        shell: bash -l {0}
+        run: |
+          python -m pip --version
+          pyinstaller -F --noconsole -n OutilsPDF src/app.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OutilsPDF-windows-exe
+          path: dist/OutilsPDF.exe
+
+      - name: Create GitHub Release and upload asset (on tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/OutilsPDF.exe
+          draft: false
+          prerelease: false
+

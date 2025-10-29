@@ -1,0 +1,13 @@
+name: collagepdf
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pillow>=10.0
+  - pypdf>=4.2
+  - pyinstaller>=6.10
+  - reportlab>=4.2
+  - pip:
+      - typing-extensions>=4.7
+

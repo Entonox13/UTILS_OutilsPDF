@@ -1,0 +1,7 @@
+appli python permettant de concaténer des documents les un après les autres en pdf.
+pour le dev on utilise un environnement conda spécifique au projet
+les fichiers sont dans un dossier source
+on convertit tout ce qui n'est pas en pdf vers pdf
+on crée un fichier sortie (nom specifié par l'utilisateur)
+on ajoute un par un les fichiers pdf du dossier dans le fichier de sortie
+livrable: application .exe portable pour windows sans installation et en un seul fichier (on peut utiliser l'outil de github pour la compilation)

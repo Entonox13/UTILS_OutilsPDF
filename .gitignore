@@ -1,0 +1,23 @@
+# Ignore example readme template
+READMEexemple.md
+readmeexemple.md
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+
+# Build artifacts
+build/
+dist/
+*.spec
+
+# Environments
+.venv/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
